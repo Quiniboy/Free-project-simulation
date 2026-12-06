@@ -1,10 +1,14 @@
 from constants_folder.constants import *
-from calculate_functions.calculation_mass_offset import calculate_mass_hole
+from calculate_functions.calculation_mass_offset import calculate_mass_old_mass_hole
 
 #calculating the acceleration and angular acceleration
-def calculating_acceleration_and_alpha(moment_of_inertia:float, mass_old:float, radius:float, angle_center_of_mass:float, angle_slope:float, omega:float, offset_1:float, radius_hole:float, mass_added:float):
+def calculating_acceleration_and_alpha(moment_of_inertia:float, mass_with_hole:float, radius:float, angle_center_of_mass:float, angle_slope:float, omega:float, offset_1:float, radius_hole:float, mass_added:float):
 
     '''
+    Returns:
+        acceleration, alpha:
+            acceleration of the rotation axis, rotational accelaration of the cilinder.
+
     moment_of_inertia: the moment of inertia of the cilinder with a hole [kg m^2] \\
     mass: the mass of the cilinder with hole [kg] \\
     radius: the radius of the cilinder [m] \\
@@ -15,11 +19,13 @@ def calculating_acceleration_and_alpha(moment_of_inertia:float, mass_old:float, 
     radius_hole: the radius of the hole that has been taken out of the cilinder [m]\\
     mass_added: the mass of the weight that has been added to the hole [kg]
     '''
-    mass_hole = calculate_mass_hole(mass_old, radius, radius_hole)
+
+    #calling function to calculate mass hole and mass old
+    mass_old, mass_hole = calculate_mass_old_mass_hole(mass_with_hole, radius, radius_hole)
     mass_new = mass_old - mass_hole + mass_added
     
     #calculating the acceleration    
-    acceleration = ((radius) ** 2 * mass_new * GRAVITATIONAL_VELOCITY * (np.sin(angle_slope) + (offset_1 / radius) * np.cos(angle_slope - angle_center_of_mass))) / (((radius) ** 2) * mass_new + moment_of_inertia)
+    acceleration:float = ((radius) ** 2 * mass_new * GRAVITATIONAL_VELOCITY * (np.sin(angle_slope) + (offset_1 / radius) * np.cos(angle_slope - angle_center_of_mass))) / (((radius) ** 2) * mass_new + moment_of_inertia)
 
     #to test if the result are the same if we didn't use the math rule (somregel met cos in nederlands)
     #acceleration = ((radius) ** 2 * mass_new * GRAVITATIONAL_VELOCITY * (np.sin(angle_slope) + (offset_1 / radius) * ((np.cos(angle_slope) * np.cos(angle_center_of_mass) + np.sin(angle_slope) * np.sin(angle_center_of_mass))))) / (((radius) ** 2) * mass_new + moment_of_inertia)

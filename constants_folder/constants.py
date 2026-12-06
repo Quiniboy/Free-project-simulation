@@ -3,22 +3,17 @@ import numpy as np
 
 # constants
 
-GRAVITATIONAL_VELOCITY = 9.81               #[m/s^2]
-LENGHT = 20.0                               #[m]
-MASS = 20                                   #[kg]
-RADIUS_CILINDER =  1                        #[m]
-RADIUS_HOLE =   0.5                         #[m]
-OFFSET_2 = 0.5                              #[m]
-MASS_STEEL = 142e-3                         #[kg]
-MASS_CONCRETE = 293.7e-3 + 142e-3           #[kg]
-ADDED_MASS = MASS_STEEL + MASS_CONCRETE     #[kg]
-
-#This is to turn on the specific case without the same density throughout the added mass
-SPECIFIC_FOR_OURS = False
+GRAVITATIONAL_VELOCITY = 9.81               #gravitational velocity of earth [m/s^2]
+LENGHT = 20.0                               #distance the cilinder roles [m]
+MASS = 20                                   #mass of the cilinder with a hole [kg]
+RADIUS_CILINDER =  1                        #radius of the cilinder without a hole [m]
+RADIUS_HOLE =   0.5                         #radius of the hole taken out of the cilinder [m]
+OFFSET_2 = 0.1                              #the distance between the rotation axis and the middle of the hole [m]
+ADDED_MASS = 15                             #the mass that is added in the hole [kg]
 
 #np array can have as many angles as you want
 #it has to be in radians to work
-ANGLE_SLOPE = np.array([np.deg2rad(20), np.deg2rad(30), np.deg2rad(40), np.deg2rad(50), np.deg2rad(60)])
+ANGLE_SLOPE = np.array([np.deg2rad(20), np.deg2rad(30), np.deg2rad(40), np.deg2rad(50), np.deg2rad(60), np.deg2rad(3)])
 
 
 #variables
