@@ -2,7 +2,7 @@ from calculate_functions.calculation_mass_offset import calculate_mass_old_mass_
 from constants_folder.constants import *
 
 #funtion to calculate the moment of inertia of the cilinder with a hole
-def calucate_moment_of_inertia(mass_with_hole:float, radius_cilinder:float, radius_hole:float, offset_1:float, offset_2:float, mass_added:float):
+def calucate_moment_of_inertia(mass_with_hole:float, radius_cilinder:float, radius_hole:float, offset_1:float, offset_2:np.ndarray, mass_added:float):
 
     '''
     Returns:

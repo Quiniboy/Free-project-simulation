@@ -3,17 +3,19 @@ import numpy as np
 
 # constants
 
+#it has to be in radians to work
+ANGLE_SLOPE = np.deg2rad(50)                #the angle of the slope the cilinder rolls of in the simulation
 GRAVITATIONAL_VELOCITY = 9.81               #gravitational velocity of earth [m/s^2]
-LENGHT = 20.0                               #distance the cilinder roles [m]
+LENGHT = 10.0                               #distance the cilinder roles [m]
 MASS = 20                                   #mass of the cilinder with a hole [kg]
 RADIUS_CILINDER =  1                        #radius of the cilinder without a hole [m]
-RADIUS_HOLE =   0.5                         #radius of the hole taken out of the cilinder [m]
-OFFSET_2 = 0.1                              #the distance between the rotation axis and the middle of the hole [m]
+RADIUS_HOLE =   0.49                         #radius of the hole taken out of the cilinder [m]
 ADDED_MASS = 15                             #the mass that is added in the hole [kg]
 
-#np array can have as many angles as you want
-#it has to be in radians to work
-ANGLE_SLOPE = np.array([np.deg2rad(20), np.deg2rad(30), np.deg2rad(40), np.deg2rad(50), np.deg2rad(60), np.deg2rad(3)])
+#np array can have as many offsets as you want
+OFFSET_2 = np.array([0, 0.1, 0.2, 0.3, 0.4, 0.5], dtype= float)                            #the distance between the rotation axis and the middle of the hole [m]
+
+#ANGLE_SLOPE = np.array([np.deg2rad(20), np.deg2rad(30), np.deg2rad(40), np.deg2rad(50), np.deg2rad(60), np.deg2rad(3)])
 
 
 #variables

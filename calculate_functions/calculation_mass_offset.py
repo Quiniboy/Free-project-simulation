@@ -1,3 +1,5 @@
+import numpy as np
+
 #function to calculate the mass of the hole that is cut out
 def calculate_mass_old_mass_hole(mass_with_hole:float, radius_cilinder:float, radius_hole:float):
 
@@ -18,7 +20,7 @@ def calculate_mass_old_mass_hole(mass_with_hole:float, radius_cilinder:float, ra
     return mass_old, mass_hole
 
 #calculating the distance between the center of mass and the rotation axis
-def calculating_offset_1(offset_2:float, mass_with_hole:float, radius_cilinder:float, radius_hole:float, mass_added:float):
+def calculating_offset_1(offset_2:np.ndarray, mass_with_hole:float, radius_cilinder:float, radius_hole:float, mass_added:float):
     
     '''
     Returns:
