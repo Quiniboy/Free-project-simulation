@@ -40,7 +40,7 @@ def calculating_energy(moment_of_inertia:float, velocity:float, mass_with_hole:f
 
     return total_energy, h, kinetic_energy, potential_engery
 
-""""
+
 def calculate_velocity_center_of_mass(angle_center_of_mass:float, velocity_rotation_axis:float, angular_velocity:float, offset_1:float):
     '''
     Returns:
@@ -63,4 +63,3 @@ def calculate_velocity_center_of_mass(angle_center_of_mass:float, velocity_rotat
     velocity_center_of_mass:float = np.sqrt((relative_velocity_center_of_mass_x + velocity_rotation_axis) ** 2 + (relative_velocity_center_of_mass_y) ** 2)
 
     return velocity_center_of_mass
-"""
